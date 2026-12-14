@@ -33,6 +33,16 @@ test("phone steering, simultaneous pedals and rotation", async ({ page }) => {
   await key("Escape").tap();
   await page.locator("[data-action=resume]").tap();
   await page.setViewportSize({ width: 390, height: 844 });
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          document.querySelector("canvas")!.width /
+          document.querySelector("canvas")!.height,
+      ),
+    )
+    .toBeGreaterThan(1.8);
+  expect((await key("KeyW").boundingBox())!.width).toBeGreaterThanOrEqual(60);
   await key("KeyC").tap();
   await page.waitForTimeout(600);
   await page.screenshot({ path: "release/port.png" });

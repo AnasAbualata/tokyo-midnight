@@ -273,32 +273,32 @@ footer button {
   letter-spacing: 0;
 }
 @media (max-aspect-ratio: 1/1) {
-  .logo {
+  body:not(.mobile) .logo {
     top: 7%;
     left: 13%;
     font-size: 2vw;
   }
-  .title section {
+  body:not(.mobile) .title section {
     top: auto;
     bottom: 11%;
     left: 8%;
     font-size: 4.4vw;
     width: 62vw;
   }
-  .title {
+  body:not(.mobile) .title {
     background: linear-gradient(#030612cf, transparent 55%, #030612fa 92%);
   }
-  .overlay section {
+  body:not(.mobile) .overlay section {
     font-size: 3.65vw;
     width: 92vw;
   }
-  .options article {
+  body:not(.mobile) .options article {
     height: 72vw;
   }
-  .options section {
+  body:not(.mobile) .options section {
     font-size: 3.2vw;
   }
-  .options article button {
+  body:not(.mobile) .options article button {
     font-size: 3.1vw;
     min-height: 4.7vw;
   }
@@ -348,13 +348,13 @@ aside {
   min-width: 40px;
 }
 .mobile .overlay section {
-  max-height: 94dvh;
+  max-height: 94dvmin;
   overflow: auto;
   font-size: clamp(15px, 3vmin, 22px);
-  width: min(94vw, 500px);
+  width: min(94dvmax, 500px);
 }
 .mobile .options article {
-  height: 49dvh;
+  height: 49dvmin;
 }
 .mobile .options article button,
 .mobile nav button,
@@ -376,7 +376,7 @@ aside {
 .mobile .title section button {
   min-height: 38px;
 }
-@media (orientation: landscape) and (max-height: 500px) {
+@media (max-height: 500px), (max-width: 500px) {
   .mobile .title section {
     top: 42%;
     width: 235px;
@@ -396,9 +396,9 @@ aside {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  --size: clamp(54px, 14vmin, 82px);
+  --size: clamp(60px, 16.5vmin, 96px);
   --bottom: max(28px, env(safe-area-inset-bottom));
-  --edge: 4vmin;
+  --edge: max(4vmin, env(safe-area-inset-left), env(safe-area-inset-right));
 }
 #pad button {
   position: absolute;
@@ -415,7 +415,7 @@ aside {
   border-bottom: 4px solid #a4afbf;
   border-radius: 12px;
   font:
-    bold clamp(12px, 3vmin, 17px) Rajdhani,
+    bold clamp(13px, 3.5vmin, 19px) Rajdhani,
     "Noto Sans Arabic",
     sans-serif;
   box-shadow: 0 3px 5px #0006;
@@ -424,20 +424,20 @@ aside {
 #pad button:nth-child(-n + 3) {
   top: 9px;
   bottom: auto;
-  width: 40px;
-  height: 38px;
+  width: 46px;
+  height: 44px;
   font-size: 21px;
   border-radius: 7px;
   border-bottom-width: 2px;
 }
 #pad button:nth-child(1) {
-  left: calc(50% - 20px);
+  left: calc(50% - 23px);
 }
 #pad button:nth-child(2) {
-  left: calc(50% + 26px);
+  left: calc(50% + 30px);
 }
 #pad button:nth-child(3) {
-  left: calc(50% - 66px);
+  left: calc(50% - 76px);
 }
 #pad [data-key="KeyA"] {
   left: var(--edge);
@@ -477,8 +477,26 @@ aside {
   color: #101527;
   transform: translateY(2px);
 }
-@media (max-width: 590px) {
+@media (max-width: 590px) and (max-height: 590px) {
   #pad button:nth-child(-n + 3) {
     top: 57px;
   }
+}
+
+html:has(.mobile) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.mobile.turned {
+  position: fixed;
+  left: 100%;
+  top: 0;
+  transform-origin: 0 0;
+  transform: rotate(90deg);
+}
+.mobile.turned .options article {
+  touch-action: auto;
+}
+.mobile .signature {
+  bottom: max(5px, env(safe-area-inset-bottom));
 }

@@ -1,3 +1,4 @@
+import { playWidth, playHeight } from "../ui/touch";
 import * as T from "three";
 import { Race } from "../core/race";
 import { model } from "../vehicles/model";
@@ -93,7 +94,7 @@ export class View {
   configure() {
     const o = this.opt,
       h = o.resolution,
-      w = Math.round((h * innerWidth) / innerHeight);
+      w = Math.round((h * playWidth()) / playHeight());
     this.renderer.setSize(w, h, false);
     this.target.setSize(w, h);
     this.screen.value.set(w, h);

@@ -1,3 +1,4 @@
+import { playWidth, playHeight } from "../ui/touch";
 import { mobile } from "./touch";
 import { Race } from "../core/race";
 import { route, at } from "../track/route";
@@ -16,8 +17,8 @@ export class Hud {
     this.resize();
   }
   resize() {
-    this.canvas.width = innerWidth * devicePixelRatio;
-    this.canvas.height = innerHeight * devicePixelRatio;
+    this.canvas.width = playWidth() * devicePixelRatio;
+    this.canvas.height = playHeight() * devicePixelRatio;
   }
   text(
     s: string,
@@ -176,7 +177,7 @@ export class Hud {
     }
     c.shadowOffsetX = c.shadowOffsetY = c.shadowBlur = 0;
     if (mobile) {
-      const y = H - ((innerWidth < 590 ? 176 : 35) * devicePixelRatio) / s;
+      const y = H - ((playWidth() < 460 ? 176 : 35) * devicePixelRatio) / s;
       c.save();
       c.translate(W / 2, y);
       c.fillStyle = "#030718c9";
@@ -202,7 +203,7 @@ export class Hud {
       c.save();
       c.translate(
         0,
-        (-Math.max(25, innerHeight * 0.033) * devicePixelRatio) / s,
+        (-Math.max(25, playHeight() * 0.033) * devicePixelRatio) / s,
       );
       this.rpm = approach(this.rpm, p.drive.rpm, delta * 18);
       this.speed = approach(this.speed, p.speed * 3.6, delta * 18);

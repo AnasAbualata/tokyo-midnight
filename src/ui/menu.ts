@@ -164,6 +164,7 @@ export class Menu {
       return;
     }
     if (action === "screen") {
+      if (!document.fullscreenEnabled) return;
       if (document.fullscreenElement) void document.exitFullscreen();
       else void document.documentElement.requestFullscreen().catch(() => {});
       return;
@@ -275,7 +276,7 @@ export class Menu {
           .join("") +
         "</nav><article>" +
         categories[this.tab].map(row).join("") +
-        (this.tab === "video"
+        (this.tab === "video" && document.fullscreenEnabled
           ? btn(
               "screen",
               t("screen"),
@@ -357,4 +358,3 @@ export class Menu {
     this.select(this.index);
   }
 }
-

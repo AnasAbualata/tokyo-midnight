@@ -1,4 +1,4 @@
-import { TouchPad } from "./ui/touch";
+import { TouchPad, setupScreen, fitScreen } from "./ui/touch";
 import R from "@dimforge/rapier3d-compat";
 import { Race } from "./core/race";
 import { View } from "./rendering/view";
@@ -8,6 +8,7 @@ import { Sound } from "./audio/sound";
 import { load } from "./config/options";
 import { dt } from "./config/car";
 import "./ui/style.css";
+setupScreen();
 await R.init();
 const game = new Race(),
   options = load(localStorage),
@@ -96,6 +97,8 @@ if (import.meta.env.DEV) {
   });
 }
 window.addEventListener("resize", () => {
+  fitScreen();
+  pad.clear();
   view.configure();
   hud.resize();
 });
@@ -200,5 +203,3 @@ requestAnimationFrame(frame);
 window.addEventListener("pagehide", (e) => {
   if (!e.persisted) game.world.dispose();
 });
-
-

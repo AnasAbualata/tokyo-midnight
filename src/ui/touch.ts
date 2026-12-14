@@ -71,3 +71,49 @@ export class TouchPad {
     });
   }
 }
+
+export const playWidth = () =>
+  mobile ? Math.max(innerWidth, innerHeight) : innerWidth;
+export const playHeight = () =>
+  mobile ? Math.min(innerWidth, innerHeight) : innerHeight;
+export function fitScreen() {
+  if (!mobile) return;
+  const body = document.body;
+  body.style.width = playWidth() + "px";
+  body.style.height = playHeight() + "px";
+  body.classList.toggle("turned", innerWidth < innerHeight);
+}
+export function setupScreen() {
+  if (!mobile) return;
+  fitScreen();
+  const lock = async () => {
+    const orientation = screen.orientation as ScreenOrientation & {
+      lock?: (mode: string) => Promise<void>;
+    };
+    try {
+      await orientation?.lock?.("landscape");
+    } catch {
+      /* CSS rotation remains active */
+    }
+    fitScreen();
+  };
+  document.addEventListener("fullscreenchange", () => {
+    if (document.fullscreenElement) void lock();
+    else fitScreen();
+  });
+  document.addEventListener(
+    "click",
+    (e) => {
+      if ((e.target as Element).closest('[data-action="screen"]')) return;
+      if (document.fullscreenElement || !document.fullscreenEnabled) {
+        void lock();
+        return;
+      }
+      void document.documentElement
+        .requestFullscreen({ navigationUI: "hide" })
+        .catch(lock);
+    },
+    { once: true, capture: true },
+  );
+  if (matchMedia("(display-mode: standalone)").matches) void lock();
+}
