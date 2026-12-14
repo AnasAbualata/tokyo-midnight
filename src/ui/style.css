@@ -310,16 +310,175 @@ footer button {
   right: 1.7vmin;
   pointer-events: none;
   text-transform: none;
-  font: 700 clamp(11px, 1.7vmin, 16px)/1 Rajdhani, sans-serif;
+  font:
+    700 clamp(11px, 1.7vmin, 16px)/1 Rajdhani,
+    sans-serif;
   color: #e2e7f3;
-  letter-spacing: .045em;
-  text-shadow: 1px 1px 2px #02030a, 0 0 5px #02030a;
+  letter-spacing: 0.045em;
+  text-shadow:
+    1px 1px 2px #02030a,
+    0 0 5px #02030a;
   transform: skewX(-12deg);
 }
 .signature span {
-  font: 400 1.18em/1 "Russo One", sans-serif;
+  font:
+    400 1.18em/1 "Russo One",
+    sans-serif;
   color: white;
-  letter-spacing: .01em;
+  letter-spacing: 0.01em;
   border-bottom: 2px solid #ff2841;
 }
-aside { bottom: max(5%, 28px); }
+aside {
+  bottom: max(5%, 28px);
+}
+.mobile {
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+}
+.mobile .legend {
+  display: none;
+}
+.mobile button {
+  touch-action: manipulation;
+  min-height: 36px;
+}
+.mobile aside button {
+  font-size: 16px;
+  min-width: 40px;
+}
+.mobile .overlay section {
+  max-height: 94dvh;
+  overflow: auto;
+  font-size: clamp(15px, 3vmin, 22px);
+  width: min(94vw, 500px);
+}
+.mobile .options article {
+  height: 49dvh;
+}
+.mobile .options article button,
+.mobile nav button,
+.mobile footer button {
+  font-size: clamp(12px, 3vmin, 16px);
+  min-height: 36px;
+}
+.mobile .options footer button,
+.mobile nav button {
+  padding-inline: 4px;
+}
+.mobile .title section {
+  font-size: clamp(17px, 4vmin, 26px);
+  width: min(75vw, 270px);
+}
+.mobile .title b {
+  font-size: 0.72em;
+}
+.mobile .title section button {
+  min-height: 38px;
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .mobile .title section {
+    top: 42%;
+    width: 235px;
+  }
+  .mobile .title section button {
+    min-height: 32px;
+    padding-block: 2px;
+  }
+  .mobile .logo {
+    top: 9%;
+  }
+  .mobile .options h2 {
+    display: none;
+  }
+}
+#pad {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  --size: clamp(54px, 14vmin, 82px);
+  --bottom: max(28px, env(safe-area-inset-bottom));
+  --edge: 4vmin;
+}
+#pad button {
+  position: absolute;
+  pointer-events: auto;
+  touch-action: none;
+  bottom: var(--bottom);
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  justify-content: center;
+  color: white;
+  background: #090e20bc;
+  border: 1.5px solid #ffffffa6;
+  border-bottom: 4px solid #a4afbf;
+  border-radius: 12px;
+  font:
+    bold clamp(12px, 3vmin, 17px) Rajdhani,
+    "Noto Sans Arabic",
+    sans-serif;
+  box-shadow: 0 3px 5px #0006;
+  -webkit-tap-highlight-color: transparent;
+}
+#pad button:nth-child(-n + 3) {
+  top: 9px;
+  bottom: auto;
+  width: 40px;
+  height: 38px;
+  font-size: 21px;
+  border-radius: 7px;
+  border-bottom-width: 2px;
+}
+#pad button:nth-child(1) {
+  left: calc(50% - 20px);
+}
+#pad button:nth-child(2) {
+  left: calc(50% + 26px);
+}
+#pad button:nth-child(3) {
+  left: calc(50% - 66px);
+}
+#pad [data-key="KeyA"] {
+  left: var(--edge);
+  font-size: 24px;
+}
+#pad [data-key="KeyD"] {
+  left: calc(var(--edge) + var(--size) + 9px);
+  font-size: 24px;
+}
+#pad [data-key="KeyW"],
+#pad [data-key="ShiftLeft"] {
+  right: var(--edge);
+}
+#pad [data-key="KeyS"],
+#pad [data-key="Space"] {
+  right: calc(var(--edge) + var(--size) + 9px);
+}
+#pad [data-key="ShiftLeft"],
+#pad [data-key="Space"] {
+  bottom: calc(var(--bottom) + var(--size) + 9px);
+  height: calc(var(--size) * 0.82);
+}
+#pad [data-key="KeyW"] {
+  background: #b71229d9;
+  border-color: #ff9999;
+}
+#pad [data-key="ShiftLeft"] {
+  color: #92d9ff;
+  border-color: #68bdfa;
+}
+#pad [data-key="Space"] {
+  color: #ffdb96;
+}
+#pad button.held,
+#pad button:active {
+  background: #fff;
+  color: #101527;
+  transform: translateY(2px);
+}
+@media (max-width: 590px) {
+  #pad button:nth-child(-n + 3) {
+    top: 57px;
+  }
+}

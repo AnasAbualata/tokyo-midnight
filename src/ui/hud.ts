@@ -1,3 +1,4 @@
+import { mobile } from "./touch";
 import { Race } from "../core/race";
 import { route, at } from "../track/route";
 import { translate, formatTime } from "../localization/text";
@@ -104,7 +105,7 @@ export class Hud {
       h = this.canvas.height;
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.clearRect(0, 0, w, h);
-    const s = Math.min(w / 960, h / 720),
+    const s = mobile ? Math.min(w / 680, h / 590) : Math.min(w / 960, h / 720),
       W = w / s,
       H = h / s;
     c.scale(s, s);
@@ -149,7 +150,8 @@ export class Hud {
     }
     if (o.map) {
       c.save();
-      c.translate(44, H - 184);
+      c.translate(44, mobile ? 120 : H - 184);
+      if (mobile) c.scale(0.8, 0.8);
       c.scale(0.225, 0.225);
       c.beginPath();
       for (const p of route) c.lineTo(p.x, p.z + 312);
@@ -173,43 +175,71 @@ export class Hud {
       c.restore();
     }
     c.shadowOffsetX = c.shadowOffsetY = c.shadowBlur = 0;
-    c.save();
-    c.translate(0, -Math.max(25, innerHeight * 0.033) * devicePixelRatio / s);
-    this.rpm = approach(this.rpm, p.drive.rpm, delta * 18);
-    this.speed = approach(this.speed, p.speed * 3.6, delta * 18);
-    this.dial(W - 264, H - 99, 66, false, this.speed);
-    this.dial(W - 104, H - 116, 91, true, this.rpm / 1000);
-    this.text(
-      Math.round(p.speed * 3.6)
-        .toString()
-        .padStart(3, "0"),
-      W - 264,
-      H - 55,
-      19,
-    );
-    this.text(
-      p.drive.gear === -1 ? "R" : String(p.drive.gear),
-      W - 104,
-      H - 60,
-      34,
-      "center",
-      "#ffda91",
-    );
-    this.text(t("boost").toUpperCase(), W - 313, H - 16, 14, "left");
-    for (let i = 0; i < 24; i++) {
-      c.fillStyle =
-        i < Math.round(24 * p.drive.energy)
-          ? p.drive.turbo
-            ? "#fff"
-            : i < 18
-              ? "#659eed"
-              : "#ffaa47"
-          : "#323542";
-      c.fillRect(W - 246 + i * 9.1, H - 21, 7, 10);
+    if (mobile) {
+      const y = H - ((innerWidth < 590 ? 176 : 35) * devicePixelRatio) / s;
+      c.save();
+      c.translate(W / 2, y);
+      c.fillStyle = "#030718c9";
+      c.fillRect(-85, -43, 170, 60);
+      this.text(String(Math.round(p.speed * 3.6)), -39, -19, 30);
+      this.text(t("speed"), 10, -17, 14);
+      this.text(
+        p.drive.gear < 0 ? "R" : String(p.drive.gear),
+        60,
+        -19,
+        26,
+        "center",
+        "#ffce78",
+      );
+      for (let j = 0; j < 20; j++) {
+        c.fillStyle = j < p.drive.energy * 20 ? "#65cfff" : "#465066";
+        c.fillRect(-78 + j * 8, 5, 6, 6);
+      }
+      if (p.drift > 0.08)
+        this.text(t("drifting"), 0, -58, 22, "center", "#ffc262");
+      c.restore();
+    } else {
+      c.save();
+      c.translate(
+        0,
+        (-Math.max(25, innerHeight * 0.033) * devicePixelRatio) / s,
+      );
+      this.rpm = approach(this.rpm, p.drive.rpm, delta * 18);
+      this.speed = approach(this.speed, p.speed * 3.6, delta * 18);
+      this.dial(W - 264, H - 99, 66, false, this.speed);
+      this.dial(W - 104, H - 116, 91, true, this.rpm / 1000);
+      this.text(
+        Math.round(p.speed * 3.6)
+          .toString()
+          .padStart(3, "0"),
+        W - 264,
+        H - 55,
+        19,
+      );
+      this.text(
+        p.drive.gear === -1 ? "R" : String(p.drive.gear),
+        W - 104,
+        H - 60,
+        34,
+        "center",
+        "#ffda91",
+      );
+      this.text(t("boost").toUpperCase(), W - 313, H - 16, 14, "left");
+      for (let i = 0; i < 24; i++) {
+        c.fillStyle =
+          i < Math.round(24 * p.drive.energy)
+            ? p.drive.turbo
+              ? "#fff"
+              : i < 18
+                ? "#659eed"
+                : "#ffaa47"
+            : "#323542";
+        c.fillRect(W - 246 + i * 9.1, H - 21, 7, 10);
+      }
+      if (p.drift > 0.08)
+        this.text(t("drifting"), W - 250, H - 190, 23, "center", "#ffbb49");
+      c.restore();
     }
-    if (p.drift > 0.08)
-      this.text(t("drifting"), W - 250, H - 190, 23, "center", "#ffbb49");
-    c.restore();
     const call =
       g.call ||
       (p.speed > 4 &&
@@ -234,4 +264,3 @@ export class Hud {
     }
   }
 }
-

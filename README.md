@@ -10,7 +10,7 @@ Three cars. Three laps. A 1.986 km night loop through a fictional Tokyo expressw
 
 On this Windows installation, double-click **Play Tokyo Midnight.cmd**. Leave the terminal open during play. The launcher serves the local production build and opens your browser. Close the terminal or press Ctrl+C to stop it.
 
-For development, open a terminal in the project directory and run `npm run dev`. Open the localhost URL that Vite prints. Press **Enter** to race. Desktop keyboard and a WebGL 2 browser are required. A click or key press enables sound. The default interface is English. Choose **AR** for Arabic.
+For development, open a terminal in the project directory and run `npm run dev`. Open the localhost URL that Vite prints. Press **Enter** to race. Use a desktop keyboard or the on-screen touch controls in a WebGL 2 browser. Landscape is recommended on phones. Hold Turbo to accelerate with boost. A click or key press enables sound. The default interface is English. Choose **AR** for Arabic.
 
 Dependencies are installed in this workspace. For a fresh checkout, use Node.js 24 and run `npm ci`. Build with `npm run build`, then serve `dist` with `npm run preview`. Use HTTP when testing the build because the browser loads ES modules.
 
@@ -73,3 +73,4 @@ In `src/ai/pilot.ts`, change the lateral acceleration budget, look-ahead distanc
 - `npm run format` applies Prettier.
 
 See [technical notes](docs/TECHNICAL.md), [test results](docs/TESTING.md), [credits](docs/CREDITS.md) and [progress](docs/PROGRESS.md).
+

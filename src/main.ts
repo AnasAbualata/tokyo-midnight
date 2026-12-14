@@ -1,3 +1,4 @@
+import { TouchPad } from "./ui/touch";
 import R from "@dimforge/rapier3d-compat";
 import { Race } from "./core/race";
 import { View } from "./rendering/view";
@@ -47,6 +48,24 @@ function reset(menu: boolean) {
 }
 configure();
 const menu = new Menu(game, options, configure, reset, () => sound.play(0));
+const pad = new TouchPad((k) => {
+  if (k === "Escape") {
+    keys.clear();
+    pad.clear();
+    menu.key(k);
+    sound.pause();
+  }
+  if (k === "KeyC") view.mode = (view.mode + 1) % 3;
+  if (k === "KeyR") {
+    game.recover();
+    view.heading = game.cars[0].h;
+  }
+});
+const down = (key: string) => keys.has(key) || pad.has(key);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) window.dispatchEvent(new Event("blur"));
+});
+window.addEventListener("touchend", () => sound.wake(), { passive: true });
 game.world.impact = (id, strength, x, z) => {
   const c = game.cars[id],
     p = game.cars[0];
@@ -124,6 +143,7 @@ window.addEventListener("keydown", (e) => {
 window.addEventListener("keyup", (e) => keys.delete(e.code));
 window.addEventListener("blur", () => {
   keys.clear();
+  pad.clear();
   if (game.mode === "race" || game.mode === "countdown") {
     game.pause();
     menu.open();
@@ -144,15 +164,16 @@ function frame(now: number) {
     frames = 0;
     sample = now;
   }
+  pad.show(!!menu.el.hidden, options.lang);
   const paused = game.mode === "paused";
   if (!paused) {
     clock += delta;
     acc += delta;
-    input.gas = +keys.has("KeyW");
-    input.brake = +keys.has("KeyS");
-    input.turn = +keys.has("KeyD") - +keys.has("KeyA");
-    input.boost = keys.has("ShiftLeft");
-    input.slide = keys.has("Space");
+    input.gas = +(down("KeyW") || pad.has("ShiftLeft"));
+    input.brake = +down("KeyS");
+    input.turn = +down("KeyD") - +down("KeyA");
+    input.boost = down("ShiftLeft");
+    input.slide = down("Space");
     const t = performance.now(),
       prior = game.mode;
     let steps = 0;
@@ -179,3 +200,5 @@ requestAnimationFrame(frame);
 window.addEventListener("pagehide", (e) => {
   if (!e.persisted) game.world.dispose();
 });
+
+

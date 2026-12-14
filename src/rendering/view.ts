@@ -127,7 +127,7 @@ export class View {
     cam.clearViewOffset();
     if (menu) {
       const a = 0.69 + 0.072 * Math.sin(clock * 0.235),
-        r = cam.aspect < 1 ? 8.1 : 6.26;
+        r = cam.aspect < 1 ? Math.max(8.1, 5.5 / cam.aspect) : 6.26;
       cam.position.set(
         r * Math.sin(a),
         1.38 + 0.15 * Math.sin(clock * 0.3),
@@ -176,7 +176,7 @@ export class View {
         z + diff * Math.sin(p.h),
       );
       cam.rotation.set(-this.pitch, -a, j * 0.14 * Math.sin(clock * 74), "YXZ");
-      cam.fov = this.fov;
+      cam.fov = this.fov + Math.max(0, 1 - cam.aspect) * 42;
     }
     cam.updateProjectionMatrix();
     this.sky.position.copy(cam.position);

@@ -1,3 +1,4 @@
+import { mobile } from "./touch";
 import { Race } from "../core/race";
 import { defaults, Options, presets, save } from "../config/options";
 import { translate, formatTime } from "../localization/text";
@@ -223,17 +224,22 @@ export class Menu {
       "</span>" +
       extra +
       "</button>";
-    const controlsTable =
-      '<div class="keys">' +
-      controls
-        .map(
-          ([key, name]) =>
-            '<div><kbd dir="ltr">' + key + "</kbd>" + t(name) + "</div>",
-        )
-        .join("") +
-      "</div><p>" +
-      t("hint") +
-      "</p>";
+    const controlsTable = mobile
+      ? "<p>" +
+        (a.lang === "ar"
+          ? "وجّه بالأسهم واضغط بنزين للتسارع. اضغط فرامل باستمرار للرجوع. استخدم درفت مع الانعطاف، وتوربو للتسارع المعزز. ↻ لاستعادة السيارة و◉ للكاميرا وⅡ للإيقاف."
+          : "Steer with the arrows. Hold GAS to accelerate or BRAKE to stop and reverse. Tap DRIFT while turning. Hold TURBO to boost and accelerate. ↻ recovers your car, ◉ switches camera and Ⅱ pauses.") +
+        "</p>"
+      : '<div class="keys">' +
+        controls
+          .map(
+            ([key, name]) =>
+              '<div><kbd dir="ltr">' + key + "</kbd>" + t(name) + "</div>",
+          )
+          .join("") +
+        "</div><p>" +
+        t("hint") +
+        "</p>";
     const title = (k: string) => "<h2>" + t(k) + "</h2>";
     this.el.dir = a.lang === "ar" ? "rtl" : "ltr";
     document.documentElement.lang = a.lang;
@@ -351,3 +357,4 @@ export class Menu {
     this.select(this.index);
   }
 }
+
