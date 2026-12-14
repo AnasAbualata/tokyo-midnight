@@ -303,3 +303,23 @@ footer button {
     min-height: 4.7vw;
   }
 }
+
+.signature {
+  position: fixed;
+  bottom: 0.65vmin;
+  right: 1.7vmin;
+  pointer-events: none;
+  text-transform: none;
+  font: 700 clamp(11px, 1.7vmin, 16px)/1 Rajdhani, sans-serif;
+  color: #e2e7f3;
+  letter-spacing: .045em;
+  text-shadow: 1px 1px 2px #02030a, 0 0 5px #02030a;
+  transform: skewX(-12deg);
+}
+.signature span {
+  font: 400 1.18em/1 "Russo One", sans-serif;
+  color: white;
+  letter-spacing: .01em;
+  border-bottom: 2px solid #ff2841;
+}
+aside { bottom: max(5%, 28px); }

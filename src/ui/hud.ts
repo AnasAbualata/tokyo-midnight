@@ -173,6 +173,8 @@ export class Hud {
       c.restore();
     }
     c.shadowOffsetX = c.shadowOffsetY = c.shadowBlur = 0;
+    c.save();
+    c.translate(0, -Math.max(25, innerHeight * 0.033) * devicePixelRatio / s);
     this.rpm = approach(this.rpm, p.drive.rpm, delta * 18);
     this.speed = approach(this.speed, p.speed * 3.6, delta * 18);
     this.dial(W - 264, H - 99, 66, false, this.speed);
@@ -207,6 +209,7 @@ export class Hud {
     }
     if (p.drift > 0.08)
       this.text(t("drifting"), W - 250, H - 190, 23, "center", "#ffbb49");
+    c.restore();
     const call =
       g.call ||
       (p.speed > 4 &&
@@ -231,3 +234,4 @@ export class Hud {
     }
   }
 }
+
