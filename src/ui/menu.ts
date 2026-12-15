@@ -1,3 +1,4 @@
+import { portable, iphone, canInstall, install, download } from "./offline";
 import { mobile } from "./touch";
 import { Race } from "../core/race";
 import { defaults, Options, presets, save } from "../config/options";
@@ -159,7 +160,16 @@ export class Menu {
       this.open("settings");
       return;
     }
-    if (action === "help") {
+    if (action === "download") {
+      download();
+      return;
+    }
+    if (action === "install") {
+      install();
+      this.open();
+      return;
+    }
+    if (action === "help" || action === "getGame") {
       this.open(action);
       return;
     }
@@ -290,6 +300,19 @@ export class Menu {
         btn("defaults") +
         btn("back") +
         "</footer>";
+    } else if (this.page === "getGame") {
+      html =
+        title("getGame") +
+        "<p>" +
+        t(iphone ? "iosHelp" : "otherHelp") +
+        '</p><p class="offline-ok">' +
+        t("ready") +
+        '</p><p class="offline-wait">' +
+        t("waiting") +
+        "</p>" +
+        (canInstall() ? btn("install") : "") +
+        (iphone ? "" : btn("download")) +
+        btn("back");
     } else if (this.page === "help")
       html = title("help") + controlsTable + btn("back");
     else if (this.page)
@@ -337,6 +360,7 @@ export class Menu {
         btn("settings") +
         btn("help") +
         '</section><aside dir="ltr">' +
+        (portable ? "" : btn("getGame")) +
         btn("en", "EN", a.lang === "en" ? "<i></i>" : "") +
         " / " +
         btn("ar", "AR", a.lang === "ar" ? "<i></i>" : "") +

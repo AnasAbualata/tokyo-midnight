@@ -86,6 +86,20 @@ export function fitScreen() {
 export function setupScreen() {
   if (!mobile) return;
   fitScreen();
+  // Pointer events drive the car. Cancel only native race gestures on Safari.
+  const blockRaceGesture = (event: Event) => {
+    if (document.querySelector("main")?.hidden && event.cancelable)
+      event.preventDefault();
+  };
+  for (const type of [
+    "gesturestart",
+    "gesturechange",
+    "touchstart",
+    "touchmove",
+    "touchend",
+  ]) {
+    document.addEventListener(type, blockRaceGesture, { passive: false });
+  }
   const lock = async () => {
     const orientation = screen.orientation as ScreenOrientation & {
       lock?: (mode: string) => Promise<void>;
@@ -104,7 +118,12 @@ export function setupScreen() {
   document.addEventListener(
     "click",
     (e) => {
-      if ((e.target as Element).closest('[data-action="screen"]')) return;
+      if (
+        (e.target as Element).closest(
+          '[data-action="screen"],[data-action="getGame"],[data-action="download"],[data-action="install"]',
+        )
+      )
+        return;
       if (document.fullscreenElement || !document.fullscreenEnabled) {
         void lock();
         return;

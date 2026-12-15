@@ -74,3 +74,11 @@ In `src/ai/pilot.ts`, change the lateral acceleration budget, look-ahead distanc
 
 See [technical notes](docs/TECHNICAL.md), [test results](docs/TESTING.md), [credits](docs/CREDITS.md) and [progress](docs/PROGRESS.md).
 
+
+## Offline play and downloads
+
+Choose **Download** on the title screen. On iPhone, open the site in Safari and choose Share → Add to Home Screen → Open as Web App → Add. Launch the icon online once and open Download to check for **Ready to play offline**. Clearing site data or storage eviction can remove the cache.
+
+On desktop, use **Save offline HTML** or [download the single file](https://anasabualata.github.io/tokyo-midnight/Tokyo-Midnight.html) with Save Link As. Open it in a WebGL 2 browser. The file contains the game, engine, fonts and license notices. Download a fresh copy for future versions.
+
+The production build creates the standalone file and service worker in dist. Test them using node tests/offline.mjs after installing the Playwright WebKit browser and Chrome.

@@ -1,4 +1,17 @@
 export const strings = {
+  getGame: ["↓ Download", "↓ تحميل"],
+  download: ["Save offline HTML", "حفظ ملف HTML"],
+  install: ["Install app", "تثبيت التطبيق"],
+  iosHelp: [
+    "In Safari, tap Share → Add to Home Screen → Open as Web App → Add. Open the icon once online and wait for the offline ready message here.",
+    "في سفاري اختر مشاركة ثم إضافة إلى الشاشة الرئيسية ثم فتح كتطبيق ويب ثم إضافة. افتح الأيقونة أول مرة مع الإنترنت وانتظر رسالة الجاهزية هنا.",
+  ],
+  otherHelp: [
+    "Use your browser’s Install app or Add to Home Screen option. On a computer, save the HTML file and open it in a browser to play offline.",
+    "اختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية في المتصفح. على الكمبيوتر احفظ ملف HTML وافتحه في المتصفح للعب دون إنترنت.",
+  ],
+  ready: ["Ready to play offline", "جاهزة للعب دون إنترنت"],
+  waiting: ["Offline storage not confirmed yet", "لم يتم تأكيد الحفظ بعد"],
   start: ["Start race", "ابدأ السباق"],
   difficulty: ["Difficulty", "الصعوبة"],
   settings: ["Settings", "الإعدادات"],
